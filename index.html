@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Camila Pinheiro | Business Analyst</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080c10;
+      --surface: #0d1117;
+      --surface2: #111820;
+      --border: rgba(0, 200, 180, 0.15);
+      --accent: #00c8b4;
+      --accent2: #00e5ff;
+      --accent3: #7b61ff;
+      --text: #cdd9e5;
+      --text-dim: #6a7d8f;
+      --mono: 'Share Tech Mono', monospace;
+      --sans: 'Syne', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      overflow-x: hidden;
+      cursor: default;
+    }
+
+    /* ── NOISE TEXTURE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.4;
+    }
+
+    /* ── GRID BACKGROUND ── */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,200,180,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,200,180,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 4rem;
+      background: rgba(8,12,16,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      text-decoration: none;
+      letter-spacing: 0.1em;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--accent);
+      transition: all 0.3s;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 0 4rem;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,200,180,0.08) 0%, transparent 70%);
+      top: 50%;
+      right: 5%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      animation: pulseGlow 6s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%,100% { opacity: 0.7; transform: translateY(-50%) scale(1); }
+      50% { opacity: 1; transform: translateY(-50%) scale(1.05); }
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 4rem;
+      align-items: center;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hero-label {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      letter-spacing: 0.2em;
+      margin-bottom: 1.2rem;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.2s forwards;
+    }
+
+    .hero-name {
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.6rem;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.4s forwards;
+    }
+
+    .hero-name span {
+      display: block;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-title {
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      color: var(--text-dim);
+      margin-bottom: 1.8rem;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.6s forwards;
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--text-dim);
+      max-width: 520px;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.8s forwards;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.6s 1s forwards;
+    }
+
+    /* ── BUTTONS ── */
+    .btn {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      padding: 0.75rem 1.5rem;
+      border-radius: 4px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.25s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg);
+      border: none;
+      font-weight: 700;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent2);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,200,180,0.25);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+
+    .btn-outline:hover {
+      background: rgba(0,200,180,0.08);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,200,180,0.12);
+    }
+
+    /* ── PHOTO ── */
+    .photo-area {
+      opacity: 0;
+      animation: fadeUp 0.6s 0.5s forwards;
+    }
+
+    .photo-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1;
+    }
+
+    .photo-frame::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent3));
+      z-index: 0;
+    }
+
+    .photo-frame::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 10px;
+      background: var(--surface);
+      z-index: 1;
+    }
+
+    .photo-inner {
+      position: relative;
+      z-index: 2;
+      width: calc(100% - 4px);
+      height: calc(100% - 4px);
+      margin: 2px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 0.8rem;
+      cursor: pointer;
+    }
+
+    #photo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    #photoPlaceholder { display: none; }
+
+    .photo-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.8rem;
+      color: var(--text-dim);
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .photo-placeholder svg { opacity: 0.4; }
+
+    #photo-upload { display: none; }
+
+    .photo-corner {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-color: var(--accent);
+      border-style: solid;
+    }
+
+    .photo-corner.tl { top: 8px; left: 8px; border-width: 2px 0 0 2px; }
+    .photo-corner.tr { top: 8px; right: 8px; border-width: 2px 2px 0 0; }
+    .photo-corner.bl { bottom: 8px; left: 8px; border-width: 0 0 2px 2px; }
+    .photo-corner.br { bottom: 8px; right: 8px; border-width: 0 2px 2px 0; }
+
+    /* ── SECTIONS ── */
+    section {
+      position: relative;
+      z-index: 1;
+      padding: 6rem 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 800;
+      margin-bottom: 3rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-title span { color: var(--accent); }
+
+    /* ── DIVIDER ── */
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      opacity: 0.2;
+      margin: 0 auto;
+    }
+
+    /* ── ABOUT GRID ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .stat-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+    }
+
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+
+    .stat-label {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      letter-spacing: 0.1em;
+    }
+
+    /* ── EXPERIENCE ── */
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 8px;
+      bottom: 8px;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2.5rem;
+      padding: 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -2.5rem;
+      top: 1.6rem;
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .timeline-item:hover {
+      border-color: var(--accent);
+      transform: translateX(4px);
+    }
+
+    .timeline-company {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+      margin-bottom: 0.3rem;
+    }
+
+    .timeline-role {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .timeline-period {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      margin-bottom: 0.8rem;
+    }
+
+    .timeline-desc {
+      font-size: 0.88rem;
+      line-height: 1.7;
+      color: var(--text-dim);
+    }
+
+    /* ── SKILLS ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-category {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .skill-category:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+    }
+
+    .skill-cat-title {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+      margin-bottom: 1rem;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .skill-tag {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 0.3rem 0.7rem;
+      border: 1px solid rgba(0,200,180,0.25);
+      border-radius: 4px;
+      color: var(--text-dim);
+      transition: all 0.2s;
+    }
+
+    .skill-tag:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(0,200,180,0.06);
+    }
+
+    /* ── CERTIFICATIONS ── */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .cert-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .cert-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .cert-icon {
+      width: 32px;
+      height: 32px;
+      min-width: 32px;
+      border-radius: 6px;
+      background: rgba(0,200,180,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    .cert-name {
+      font-size: 0.82rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    /* ── CONTACT ── */
+    #contato {
+      text-align: center;
+    }
+
+    .contact-desc {
+      font-size: 1rem;
+      color: var(--text-dim);
+      max-width: 480px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.7;
+    }
+
+    .contact-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+
+    .contact-info {
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .contact-item {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 2rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: none; }
+    }
+
+    /* ── SCAN LINE ── */
+    .scanline {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      opacity: 0;
+      animation: scanDown 8s linear infinite;
+      z-index: 200;
+      pointer-events: none;
+    }
+
+    @keyframes scanDown {
+      0% { top: 0; opacity: 0; }
+      5% { opacity: 0.4; }
+      95% { opacity: 0.4; }
+      100% { top: 100vh; opacity: 0; }
+    }
+
+    /* ── TERMINAL CURSOR ── */
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      background: var(--accent);
+      margin-left: 4px;
+      vertical-align: middle;
+      animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    /* ── MOBILE NAV ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+
+      .hamburger { display: flex; }
+
+      .nav-links {
+        display: none;
+        position: fixed;
+        top: 60px; left: 0; right: 0;
+        background: rgba(8,12,16,0.97);
+        backdrop-filter: blur(16px);
+        flex-direction: column;
+        padding: 1.5rem;
+        gap: 1.5rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-links.open { display: flex; }
+
+      #hero {
+        padding: 6rem 1.5rem 3rem;
+        min-height: auto;
+      }
+
+      .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      .photo-area { order: -1; }
+
+      .photo-frame {
+        max-width: 260px;
+        margin: 0 auto;
+      }
+
+      section { padding: 4rem 1.5rem; }
+
+      .about-grid { grid-template-columns: 1fr 1fr; }
+
+      .timeline { padding-left: 1.5rem; }
+
+      .timeline-item::before { left: -2rem; }
+    }
+
+    @media (max-width: 480px) {
+      .about-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="scanline"></div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">// camila.pinheiro</div>
+    <button class="hamburger" onclick="toggleNav()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#sobre" onclick="closeNav()">sobre</a></li>
+      <li><a href="#experiencia" onclick="closeNav()">experiência</a></li>
+      <li><a href="#competencias" onclick="closeNav()">competências</a></li>
+      <li><a href="#certificacoes" onclick="closeNav()">certificações</a></li>
+      <li><a href="#contato" onclick="closeNav()">contato</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div id="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-inner">
+      <div class="hero-content">
+        <p class="hero-label">// analista de negócios sênior</p>
+        <h1 class="hero-name">
+          Camila<span>Pinheiro</span>
+        </h1>
+        <p class="hero-title">TI &nbsp;·&nbsp; Gestão de Projetos &nbsp;·&nbsp; Análise de Sistemas<span class="cursor"></span></p>
+        <p class="hero-desc">
+          +10 anos conectando estratégia de negócio e tecnologia. Atualmente na Act Digital, alocada no Banco Inter — traduzindo complexidade em soluções que funcionam.
+        </p>
+        <div class="hero-actions">
+          <a href="mailto:camila04.pinheiro@gmail.com" class="btn btn-primary">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+            Falar comigo
+          </a>
+          <a href="https://www.linkedin.com/in/camila-pinheiro-/" target="_blank" class="btn btn-outline">
+            <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+            LinkedIn
+          </a>
+          <a href="#" class="btn btn-outline" onclick="downloadCV(event)">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Baixar CV
+          </a>
+        </div>
+      </div>
+
+      <!-- PHOTO -->
+      <div class="photo-area">
+        <div class="photo-frame">
+          <div class="photo-inner" id="photoInner">
+            <img id="photo-img" src="cams.jpeg" alt="Camila Pinheiro" />
+          </div>
+          <div class="photo-corner tl"></div>
+          <div class="photo-corner tr"></div>
+          <div class="photo-corner bl"></div>
+          <div class="photo-corner br"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SOBRE -->
+  <section id="sobre">
+    <div class="reveal">
+      <p class="section-label">// 01. sobre</p>
+      <h2 class="section-title">Quem sou <span>eu</span></h2>
+    </div>
+    <div class="about-grid reveal">
+      <div class="stat-card">
+        <div class="stat-number">+10</div>
+        <div class="stat-label">anos de experiência em TI</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">5+</div>
+        <div class="stat-label">empresas de grande porte</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">MBA</div>
+        <div class="stat-label">Gestão de TI e Governança</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">100%</div>
+        <div class="stat-label">foco em resultados</div>
+      </div>
+    </div>
+    <div class="reveal" style="margin-top:2rem; max-width:680px; line-height:1.85; color:var(--text-dim);">
+      Profissional de TI com sólida atuação nos setores financeiro, laboratorial e de tecnologia. Especialista em análise de negócios ponta a ponta — da condução de discovery e mapeamento de requisitos até a homologação de entregas. Formação em Sistemas de Informação, MBA em Gestão de TI e Governança, e certificações em metodologias ágeis e IA.
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- EXPERIÊNCIA -->
+  <section id="experiencia">
+    <div class="reveal">
+      <p class="section-label">// 02. experiência</p>
+      <h2 class="section-title">Trajetória <span>profissional</span></h2>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-company">ACT DIGITAL · Banco Inter</div>
+        <div class="timeline-role">Analista de Negócios Sênior</div>
+        <div class="timeline-period">ago 2024 – presente · 1 ano 9 meses</div>
+        <div class="timeline-desc">Condução de discovery e inception, mapeamento de requisitos e definição de soluções ponta a ponta. Interface entre negócio e tecnologia, priorização de backlog e mentoria de estagiários.</div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-company">SICREDI</div>
+        <div class="timeline-role">Analista de Sistemas de Negócios</div>
+        <div class="timeline-period">mai 2023 – fev 2024 · 10 meses</div>
+        <div class="timeline-desc">Análise funcional e técnica ponta a ponta, discovery, user stories, testes manuais em APIs, arquitetura de sistemas e ritos ágeis.</div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-company">ED · cliente externo</div>
+        <div class="timeline-role">Analista de QA</div>
+        <div class="timeline-period">ago 2022 – mai 2023 · 10 meses</div>
+        <div class="timeline-desc">Validação de funcionalidades, testes manuais e colaboração com equipes de desenvolvimento para garantir qualidade das entregas.</div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-company">BANCO INTER</div>
+        <div class="timeline-role">Analista de Soluções</div>
+        <div class="timeline-period">abr 2021 – jul 2022 · 1 ano 4 meses</div>
+        <div class="timeline-desc">Gestão de projetos e demandas, levantamento de funcionalidades, documentação, homologações e conformidade com políticas institucionais do core bancário.</div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-company">LABTEST DIAGNÓSTICA</div>
+        <div class="timeline-role">Líder de Projetos → Analista de Negócio e Sistemas</div>
+        <div class="timeline-period">set 2018 – abr 2021 · 2 anos 8 meses</div>
+        <div class="timeline-desc">Coordenação de TI, gestão de contratos e orçamentos, sustentação do ERP Datasul, métricas ágeis e facilitação de cerimônias.</div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-company">AeC CONTACT CENTER</div>
+        <div class="timeline-role">Analista de Processos e Projetos III</div>
+        <div class="timeline-period">abr 2015 – abr 2017 · 2 anos 1 mês</div>
+        <div class="timeline-desc">Suporte ao ERP TOTVS, análise e melhoria de processos, SQL para validação de dados e gestão de incidentes.</div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-company">TOTVS</div>
+        <div class="timeline-role">Analista de Suporte Técnico</div>
+        <div class="timeline-period">mai 2012 – ago 2013 · 1 ano 4 meses</div>
+        <div class="timeline-desc">Suporte nos sistemas Materiais, Finanças, Contabilidade, Patrimônio e obrigações fiscais (SPED Contábil, SPED Fiscal, EFD).</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- COMPETÊNCIAS -->
+  <section id="competencias">
+    <div class="reveal">
+      <p class="section-label">// 03. competências</p>
+      <h2 class="section-title">Stack de <span>habilidades</span></h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-category reveal">
+        <div class="skill-cat-title">// análise & produto</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Análise de Negócios</span>
+          <span class="skill-tag">Discovery</span>
+          <span class="skill-tag">User Stories</span>
+          <span class="skill-tag">Backlog</span>
+          <span class="skill-tag">Requisitos</span>
+          <span class="skill-tag">BPM</span>
+        </div>
+      </div>
+      <div class="skill-category reveal">
+        <div class="skill-cat-title">// metodologias</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Scrum</span>
+          <span class="skill-tag">Agile</span>
+          <span class="skill-tag">Kanban</span>
+          <span class="skill-tag">OKR</span>
+          <span class="skill-tag">Inception</span>
+          <span class="skill-tag">Design Thinking</span>
+        </div>
+      </div>
+      <div class="skill-category reveal">
+        <div class="skill-cat-title">// ferramentas</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Jira</span>
+          <span class="skill-tag">Confluence</span>
+          <span class="skill-tag">Postman</span>
+          <span class="skill-tag">Swagger</span>
+          <span class="skill-tag">NewRelic</span>
+        </div>
+      </div>
+      <div class="skill-category reveal">
+        <div class="skill-cat-title">// dados & banco</div>
+        <div class="skill-tags">
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">MySQL</span>
+          <span class="skill-tag">Oracle</span>
+        </div>
+      </div>
+      <div class="skill-category reveal">
+        <div class="skill-cat-title">// gestão</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Gestão de TI</span>
+          <span class="skill-tag">Gestão de Projetos</span>
+          <span class="skill-tag">Contratos</span>
+          <span class="skill-tag">Orçamento</span>
+          <span class="skill-tag">Governança</span>
+        </div>
+      </div>
+      <div class="skill-category reveal">
+        <div class="skill-cat-title">// idiomas</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Português · nativo</span>
+          <span class="skill-tag">Inglês · profissional</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- CERTIFICAÇÕES -->
+  <section id="certificacoes">
+    <div class="reveal">
+      <p class="section-label">// 04. certificações</p>
+      <h2 class="section-title">Formação & <span>certificados</span></h2>
+    </div>
+    <div class="cert-grid">
+      <div class="cert-card reveal"><div class="cert-icon">🎓</div><div class="cert-name">MBA · Gestão de TI e Governança</div></div>
+      <div class="cert-card reveal"><div class="cert-icon">🎓</div><div class="cert-name">Bacharelado · Sistemas de Informação</div></div>
+      <div class="cert-card reveal"><div class="cert-icon">🤖</div><div class="cert-name">AI & Agility</div></div>
+      <div class="cert-card reveal"><div class="cert-icon">⚡</div><div class="cert-name">Bootcamp Agile Expert</div></div>
+      <div class="cert-card reveal"><div class="cert-icon">☁️</div><div class="cert-name">Google Cloud Platform</div></div>
+      <div class="cert-card reveal"><div class="cert-icon">🏆</div><div class="cert-name">Scrum Fundamentals Certified (SFC)</div></div>
+      <div class="cert-card reveal"><div class="cert-icon">🏆</div><div class="cert-name">Scrum Foundation Professional (SFPC)</div></div>
+      <div class="cert-card reveal"><div class="cert-icon">🎯</div><div class="cert-name">Bootcamp Product Owner</div></div>
+      <div class="cert-card reveal"><div class="cert-icon">🧠</div><div class="cert-name">Inteligência Artificial</div></div>
+      <div class="cert-card reveal"><div class="cert-icon">🏗️</div><div class="cert-name">Arquitetura de Microsserviços</div></div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- CONTATO -->
+  <section id="contato">
+    <div class="reveal">
+      <p class="section-label">// 05. contato</p>
+      <h2 class="section-title">Vamos <span>conversar?</span></h2>
+    </div>
+    <p class="contact-desc reveal">
+      Aberta a novas oportunidades, parcerias e projetos estratégicos em análise de negócios e tecnologia.
+    </p>
+    <div class="contact-buttons reveal">
+      <a href="mailto:camila04.pinheiro@gmail.com" class="btn btn-primary">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+        camila04.pinheiro@gmail.com
+      </a>
+      <a href="https://www.linkedin.com/in/camila-pinheiro-/" target="_blank" class="btn btn-outline">
+        <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        /in/camila-pinheiro-/
+      </a>
+      <a href="#" class="btn btn-outline" onclick="dialPhone(event)">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 3.08 4.18 2 2 0 0 1 5.09 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L9.91 9.91a16 16 0 0 0 6.29 6.29l1.28-1.28a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        (31) 99138-5169
+      </a>
+    </div>
+    <div class="contact-info reveal">
+      <span class="contact-item">
+        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Belo Horizonte, MG — Brasil
+      </span>
+      <span class="contact-item">
+        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Disponível para novas oportunidades
+      </span>
+    </div>
+  </section>
+
+  <footer>
+    <span style="color:var(--accent)">camila.pinheiro</span> &nbsp;·&nbsp; Belo Horizonte, MG &nbsp;·&nbsp; <span style="opacity:0.5">© 2025</span>
+  </footer>
+
+  <script>
+    // ── NAV ──
+    function toggleNav() {
+      document.getElementById('navLinks').classList.toggle('open');
+    }
+    function closeNav() {
+      document.getElementById('navLinks').classList.remove('open');
+    }
+
+    // ── PHOTO UPLOAD ──
+    function triggerPhotoUpload() {
+      document.getElementById('photo-upload').click();
+    }
+
+    function loadPhoto(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = document.getElementById('photo-img');
+        const placeholder = document.getElementById('photoPlaceholder');
+        img.src = e.target.result;
+        img.style.display = 'block';
+        placeholder.style.display = 'none';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // ── DOWNLOAD CV ──
+    function downloadCV(e) {
+      e.preventDefault();
+      // Substitua pela URL real do seu currículo
+      window.open('curriculo-camila-pinheiro.pdf')
+    }
+
+    // ── PHONE ──
+    function dialPhone(e) {
+      e.preventDefault();
+      window.location.href = 'tel:+5531991385169';
+    }
+
+    // ── SCROLL REVEAL ──
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // ── STAGGER REVEALS ──
+    document.querySelectorAll('.timeline-item.reveal, .skill-category.reveal, .cert-card.reveal, .stat-card.reveal').forEach((el, i) => {
+      el.style.transitionDelay = `${(i % 4) * 0.08}s`;
+    });
+  </script>
+</body>
+</html>
